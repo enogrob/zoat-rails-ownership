@@ -1,0 +1,24 @@
+intention "Design and verify a Rails API for projects and tasks"
+
+source :agency,
+  uri: "https://github.com/msitarzewski/agency-agents/tree/main"
+
+apply_skill :"Backend Architect", from: :agency,
+  path: "engineering/engineering-backend-architect.md"
+
+apply_skill :"Database Optimizer", from: :agency,
+  path: "engineering/engineering-database-optimizer.md"
+
+apply_skill :"Code Reviewer", from: :agency,
+  path: "engineering/engineering-code-reviewer.md"
+
+guardrails do
+  require :project_ownership_checks
+  require_evidence :actual_test_results
+  prohibit :fabricated_results
+end
+
+understand :architecture
+assess :understanding, for: :sufficiency
+explain :understanding, as: :mermaid,
+  visual_profile: :conversational

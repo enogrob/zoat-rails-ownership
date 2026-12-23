@@ -1,0 +1,26 @@
+name: Rails ownership tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Install dependencies
+        run: bundle install
+      - name: Prepare test database
+        run: bundle exec ruby bin/rails db:prepare
+      - name: Run Rails tests
+        run: bundle exec ruby bin/rails test
