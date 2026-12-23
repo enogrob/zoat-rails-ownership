@@ -1,0 +1,11 @@
+#!/usr/bin/env ruby
+require "json"
+require_relative "../lib/specialist_selector"
+
+begin
+  requirements = JSON.parse($stdin.read, symbolize_names: true)
+  puts JSON.pretty_generate(SpecialistSelector.call(requirements))
+rescue JSON::ParserError, ArgumentError => error
+  warn error.message
+  exit 1
+end

@@ -32,3 +32,37 @@ The index on project ID, creation time and ID supports the list access pattern. 
 ## Boundaries
 
 This is a teaching application. It uses randomly generated bearer tokens stored as SHA-256 digests and returns the token once when issued. It does not implement registration, token expiry or rotation APIs, rate limiting, production deployment, or a full identity system. Use TLS and a production authentication design before deploying a real service.
+
+## Software Architect and specialist selection
+
+The proposed coordinator is the Agency Agents Software Architect. The host can use
+`SpecialistSelector` to select role definitions from explicit requirement flags.
+Each selected role includes its source path and reason. Missing or non-boolean
+flags stop selection so the host can ask for clarification.
+
+~~~sh
+ruby bin/select-specialists < examples/requirements.json
+bundle exec ruby checks/specialist_selector_test.rb
+~~~
+
+`architecture-selection.zoat` expresses the proposed selection. The `select` block
+is experimental notation. The Ruby selector implements a fixed policy over flags
+provided by the caller. It does not interpret ZOAT or invoke AI agents. The host
+would still need to read the selected role files and authorize any tool use.
+
+The sample selects Backend Architect, Database Optimizer and Code Reviewer.
+Set `requirements_unclear` to true to include Product Manager for discovery.
+
+## Specification-driven development
+
+The [ownership specification](specs/rails-ownership.md) records the intent,
+acceptance criteria and rationale for the selector flags. The architect or
+caller reviews it and supplies `examples/requirements.json`. This example
+does not parse the specification automatically.
+
+The Rails integration tests check the acceptance criteria. The selector tests
+check the role-selection policy independently.
+
+The [GitHub Spec Kit](https://github.github.com/spec-kit/) documentation describes
+an agentic SDD process with specification, planning, implementation and
+convergence. This example uses a small custom version of that loop.

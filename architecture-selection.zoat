@@ -1,0 +1,21 @@
+intention "Design a Rails API for projects and tasks"
+
+source :agency,
+  uri: "https://github.com/msitarzewski/agency-agents"
+
+apply_skill :"Software Architect", from: :agency,
+  path: "engineering/engineering-software-architect.md"
+
+inquire :requirements
+understand :system_architecture
+
+# Candidate selection notation. The Ruby example implements a fixed
+# policy over explicit requirement flags, not a ZOAT interpreter.
+select :specialists do
+  include :"Backend Architect", when: :api_design
+  include :"Database Optimizer", when: :database_design
+  include :"Code Reviewer", when: :code_review
+  include :"Product Manager", when: :requirements_unclear
+end
+
+assess :understanding, for: :sufficiency

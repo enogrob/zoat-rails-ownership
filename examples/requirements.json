@@ -1,0 +1,6 @@
+{
+  "api_design": true,
+  "database_design": true,
+  "code_review": true,
+  "requirements_unclear": false
+}

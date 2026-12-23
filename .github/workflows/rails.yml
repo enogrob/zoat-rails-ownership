@@ -24,3 +24,7 @@ jobs:
         run: bundle exec ruby bin/rails db:prepare
       - name: Run Rails tests
         run: bundle exec ruby bin/rails test
+      - name: Test specialist selection
+        run: bundle exec ruby checks/specialist_selector_test.rb
+      - name: Check selection CLI
+        run: ruby bin/select-specialists < examples/requirements.json
